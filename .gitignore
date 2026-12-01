@@ -1,0 +1,43 @@
+# Large datasets (>100MB, exceeds GitHub limit)
+food_compounds_cleaned.csv
+backend/food_compounds_cleaned.csv
+data/00_training.csv
+
+# Python
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+backend/venv/
+.env
+
+# Node.js
+frontend/node_modules/
+frontend/build/
+frontend/dist/
+.npm
+
+# System & IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+node_modules
+
+# Private files
+.env
+.env.*
+!.env.example
+
+# Python temporary files
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Dependencies and system files
+node_modules/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
