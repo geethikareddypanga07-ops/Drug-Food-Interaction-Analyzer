@@ -37,7 +37,7 @@ export const analysisService = {
     doseLevel = 'standard'
   ): Promise<AnalysisResponse> => {
     const response = await api.post<AnalysisResponse>(
-      '/analyze',
+      '/api/interactions/analyze',
       {
         drug_name: drugName,
         food_name: foodName,
