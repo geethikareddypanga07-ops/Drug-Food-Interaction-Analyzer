@@ -16,7 +16,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy backend code and model artifacts into container
 COPY backend/ ./backend
-COPY artifacts/ ./artifacts
+COPY ml/ ./ml
 
 # Set working directory to backend execution context
 WORKDIR /app/backend
