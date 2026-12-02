@@ -84,7 +84,7 @@ export default function App() {
     }, 450);
     
     try {
-      const response = await fetch('http://localhost:8000/analyze', {
+      const response = await fetch('http://drug-food-interaction-analyzer.onrender.com/analyze', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ drug_name: targetDrug, food_name: targetFood }),
@@ -95,7 +95,7 @@ export default function App() {
         setResult(data);
       } else {
         // Fallback retry with /predict if /analyze responds with error
-        const fallbackRes = await fetch('http://localhost:8000/predict', {
+        const fallbackRes = await fetch('http://drug-food-interaction-analyzer.onrender.com/predict', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ drug_name: targetDrug, food_name: targetFood }),
@@ -109,7 +109,7 @@ export default function App() {
       }
     } catch (error) {
       console.error('Error executing analysis pipeline:', error);
-      setErrorMsg('Unable to connect to the backend server at http://localhost:8000.');
+      setErrorMsg('Unable to connect to the render backend.');
     } finally {
       clearInterval(stepTimer);
       setLoading(false);
