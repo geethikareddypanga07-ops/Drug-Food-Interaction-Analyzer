@@ -1,9 +1,8 @@
 import axios from 'axios';
-import { API_BASE_URL } from '../utils/constants';
 import type { AnalysisResponse } from '../types/analysis';
 
 const api = axios.create({
-  baseURL: API_BASE_URL,
+  baseURL: 'https://drug-food-backend.onrender.com',
   headers: {
     'Content-Type': 'application/json',
   },
