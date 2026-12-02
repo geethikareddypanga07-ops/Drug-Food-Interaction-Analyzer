@@ -84,7 +84,7 @@ export default function App() {
     }, 450);
     
     try {
-      const response = await fetch('http://drug-food-interaction-analyzer.onrender.com/analyze', {
+      const response = await fetch('https://drug-food-interaction-analyzer.onrender.com/api/interactions/analyze', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ drug_name: targetDrug, food_name: targetFood }),
@@ -95,7 +95,7 @@ export default function App() {
         setResult(data);
       } else {
         // Fallback retry with /predict if /analyze responds with error
-        const fallbackRes = await fetch('http://drug-food-interaction-analyzer.onrender.com/predict', {
+        const fallbackRes = await fetch('http://drug-food-interaction-analyzer.onrender.com/api/interactions/analyze', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ drug_name: targetDrug, food_name: targetFood }),
