@@ -1,6 +1,6 @@
 import type { BenchmarkPairing } from '../types/analysis';
 
-export const API_BASE_URL = 'http://localhost:8000';
+export const API_BASE_URL = 'http://https://drug-food-backend.onrender.com';
 
 export const BENCHMARK_PAIRINGS: BenchmarkPairing[] = [
   {
