@@ -31,17 +31,22 @@ api.interceptors.response.use(
 );
 
 export const analysisService = {
-  analyze: async (drugName: string, foodName: string, doseLevel = 'standard'): Promise<AnalysisResponse> => {
+  analyze: async (drugName: string, 
+                  foodName: string, 
+                  doseLevel = 'standard'): Promise<AnalysisResponse> 
+    => {
      {
-      const response = await axios.post<AnalysisResponse>('https://drug-food-backend.onrender.com/analyze', {
+      const response = await axios.post<AnalysisResponse>
+        ('https://drug-food-backend.onrender.com/analyze', 
+         {
         drug_name: drugName,
         food_name: foodName,
         dose_level: doseLevel,
       },
-       { timeout: 30000}
+       { timeout: 30000 }
         );
       return response.data;
-    } 
+    },
   getSuggestions: async (query: string): Promise<string[]> => {
     const response = await api.get<string[]>('/suggestions', {
       params: { q: query },
