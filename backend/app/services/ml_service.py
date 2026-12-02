@@ -18,9 +18,11 @@ class MLService:
     def _load_artifacts(self):
         """Loads trained XGBoost model and SHAP explainer artifacts if available."""
         try:
-            model_path = BASE_DIR / "xgb_pairwise.pkl"
-            explainer_path = BASE_DIR / "shap_explainer.pkl"
-            features_path = BASE_DIR / "feature_names.pkl"
+            MODEL_DIR = BASE_DIR.parent / "ml" / "models"
+
+            model_path = MODEL_DIR / "xgb_pairwise.pkl"
+            explainer_path = MODEL_DIR / "shap_explainer.pkl"
+            features_path = MODEL_DIR / "feature_names.pkl"
             
             if model_path.exists():
                 self.model = joblib.load(model_path)
