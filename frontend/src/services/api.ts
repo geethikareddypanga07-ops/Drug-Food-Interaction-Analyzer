@@ -32,24 +32,16 @@ api.interceptors.response.use(
 
 export const analysisService = {
   analyze: async (drugName: string, foodName: string, doseLevel = 'standard'): Promise<AnalysisResponse> => {
-    // Try both /api/interactions/analyze and /analyze for maximum resilience
-    try {
-      const response = await api.post<AnalysisResponse>('/api/interactions/analyze', {
+     {
+      const response = await axios.post<AnalysisResponse>('https://drug-food-backend.onrender.com/analyze', {
         drug_name: drugName,
         food_name: foodName,
         dose_level: doseLevel,
-      });
+      },
+       { timeout: 30000}
+        );
       return response.data;
-    } catch {
-      const fallback = await api.post<AnalysisResponse>('/analyze', {
-        drug_name: drugName,
-        food_name: foodName,
-        dose_level: doseLevel,
-      });
-      return fallback.data;
-    }
-  },
-
+    } 
   getSuggestions: async (query: string): Promise<string[]> => {
     const response = await api.get<string[]>('/suggestions', {
       params: { q: query },
