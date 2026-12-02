@@ -11,3 +11,4 @@ rdkit
 requests
 sqlalchemy
 pyjwt
+python-multipart
